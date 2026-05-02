@@ -1,0 +1,20 @@
+PAYBOOK SAMPLE CASES
+====================
+
+The five rows in data/EMPMAST.dat exercise the following paths:
+
+  100000001 SMITH    Hourly  $25.00/hr  40 hrs  0 OT     IL  Single
+  100000002 JOHNSON  Hourly  $37.50/hr  40 hrs  0 OT     CA  Single
+  100000003 WILLIAMS Salaried $95,000/yr Weekly         TX  Married
+  100000004 BROWN    Hourly  $28.00/hr  37.5 hrs 2 OT    WA  Single
+  100000005 DAVIS    Salaried $55,000/yr Biweekly       NY  Married
+
+Expected period gross:
+  SMITH    1,000.00  (40 * 25.00)
+  JOHNSON  1,500.00  (40 * 37.50)
+  WILLIAMS 1,826.92  (95,000 / 52)
+  BROWN    1,106.00  (37.5*28 + 2*28*1.5)
+  DAVIS    2,115.38  (55,000 / 26)
+
+Sanity checks for FICA/Medicare/withholding are in tests/EXPECTED.txt.
+A run that drifts more than $0.05 on any total indicates a regression.
